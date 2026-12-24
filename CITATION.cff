@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software in research, please cite it as below."
+message: "Citation is mandatory in any work that uses this platform (see LICENSE). Please cite it as below."
 title: "Platform_multiomics: unified local multi-omics platform (genomics, epigenomics, transcriptomics, and machine learning)"
 abstract: >-
   A unified, container-orchestrated local platform for multi-species omics
@@ -22,6 +22,7 @@ version: "1.0.0"
 date-released: "2026-11-26"
 repository-code: "https://github.com/luizdione/Platform_multiomics"
 url: "https://github.com/luizdione/Platform_multiomics"
+license-url: "https://github.com/luizdione/Platform_multiomics/blob/main/LICENSE"
 keywords:
   - multi-omics
   - genomics

@@ -1,0 +1,189 @@
+===============================================================================
+  Platform_multiomics — LICENÇA DE USO CIENTÍFICO / SCIENTIFIC USE LICENCE
+
+  Parte 1 — Texto em português (prevalece em caso de divergência).
+  Part 2 — English courtesy translation (the Portuguese text prevails).
+===============================================================================
+
+===============================================================================
+  PARTE 1 — PORTUGUÊS (texto que prevalece)
+===============================================================================
+
+LICENÇA DE USO CIENTÍFICO — Platform_multiomics
+Versão 1.0, dezembro de 2026
+
+Copyright (c) 2026 Luiz Dione Barbosa De-Melo (De-Melo, L.D.B.)
+Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro (IFRJ), Brasil
+ORCID 0000-0003-2445-9943 · luiz.melo@ifrj.edu.br
+https://github.com/luizdione/Platform_multiomics
+
+RESUMO (não substitui o texto abaixo)
+  • Uso científico e em ensino: livre e gratuito, sem pedir autorização.
+  • Citação: OBRIGATÓRIA em todo artigo ou trabalho que use a plataforma.
+  • Uso ou reprodução comercial: proibido.
+  • Redistribuir cópias, modificar ou criar obras derivadas: só com autorização escrita.
+
+1. DEFINIÇÕES
+1.1. "Programa" é o Platform_multiomics: o código-fonte deste repositório, os pacotes e imagens
+     de contêiner publicados pelo Autor, a documentação, o material didático e os arquivos de
+     configuração que os acompanham.
+1.2. "Autor" é Luiz Dione Barbosa De-Melo.
+1.3. "Uso científico" é o uso que gere, trate ou analise dados destinados a investigação
+     científica, sem fim comercial, inclusive em dissertação, tese, relatório de pesquisa,
+     pedido de financiamento, pré-print, artigo, resumo, pôster e apresentação em evento.
+1.4. "Uso em ensino" é o uso, sem fim comercial, em aulas, disciplinas, treinamentos,
+     oficinas e demonstrações, por instituições de ensino, seus docentes e estudantes.
+1.5. "Uso comercial" é o uso ou a reprodução que vise, direta ou indiretamente, vantagem
+     econômica, tal como venda, aluguel, sublicenciamento, serviço remunerado, consultoria,
+     análise para cliente, oferta como serviço (SaaS), inclusão do Programa ou de partes dele
+     em produto pago e uso em atividade empresarial.
+
+2. USOS PERMITIDOS
+2.1. O Autor concede licença não exclusiva, gratuita, mundial e intransferível para baixar,
+     instalar, executar e consultar o Programa exclusivamente em Uso científico e em Uso em
+     ensino, mantidos os avisos de autoria e esta licença.
+2.2. Esses usos não exigem autorização nem comunicação prévia ao Autor.
+2.3. Executar o Programa para conhecê-lo ou avaliá-lo, com vistas a esses usos, é permitido.
+2.4. Qualquer outro uso depende de autorização escrita do Autor.
+
+3. CITAÇÃO OBRIGATÓRIA
+3.1. Todo artigo, pré-print, tese, dissertação, resumo, pôster, relatório ou outro trabalho
+     que use o Programa, ou resultados produzidos com ele, deve citá-lo conforme o arquivo
+     CITATION.cff deste repositório, com nome, versão utilizada, URL e DOI, quando houver.
+3.2. A citação deve constar da lista de referências. Se as normas da publicação não o
+     permitirem, deve constar da seção de métodos.
+3.3. A citação do Programa não substitui a das ferramentas e bases de dados de terceiros
+     efetivamente usadas na análise.
+
+4. USO COMERCIAL
+4.1. O Uso comercial e a reprodução comercial são proibidos sob esta licença.
+4.2. Interessados devem procurar o Autor para negociar licença específica.
+
+5. LIMITES GERAIS
+5.1. É vedado, sem autorização escrita do Autor: distribuir cópias do Programa, no todo ou
+     em parte; publicá-lo em outro repositório, registro ou loja de aplicativos; modificar,
+     adaptar, traduzir ou criar obra derivada; fazer engenharia reversa, salvo no que a lei
+     expressamente permitir; remover ou alterar avisos de autoria, de licença ou de
+     procedência.
+5.2. Instalar, configurar e executar o Programa no próprio ambiente, conforme a
+     documentação, não é modificação.
+5.3. Esta licença não cede a propriedade do Programa nem direitos de marca.
+
+6. DADOS E RESULTADOS DO USUÁRIO
+6.1. Os dados de entrada e os resultados produzidos pertencem a quem os gerou.
+
+7. COMPONENTES E DADOS DE TERCEIROS
+7.1. O Programa depende de, e pode incluir, componentes e dados de terceiros, cada um sob a
+     própria licença, que prevalece sobre esta quanto a eles. Isso inclui os
+     recortes de dados públicos usados nas demonstrações e o índice de skills de terceiros.
+
+8. GARANTIAS E RESPONSABILIDADE
+8.1. O PROGRAMA É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER NATUREZA, EXPRESSA OU
+     IMPLÍCITA, INCLUÍDAS AS DE ADEQUAÇÃO A UM FIM ESPECÍFICO, DE EXATIDÃO DOS RESULTADOS E
+     DE NÃO VIOLAÇÃO DE DIREITOS.
+8.2. O Programa é ferramenta de apoio à pesquisa. A interpretação dos resultados e qualquer
+     decisão tomada a partir deles são de responsabilidade do usuário.
+8.3. NA MÁXIMA EXTENSÃO PERMITIDA EM LEI, O AUTOR NÃO RESPONDE POR DANOS DIRETOS, INDIRETOS,
+     INCIDENTAIS OU LUCROS CESSANTES DECORRENTES DO USO OU DA IMPOSSIBILIDADE DE USO DO
+     PROGRAMA.
+
+9. VIGÊNCIA
+9.1. Esta licença vigora enquanto o usuário a cumprir. O descumprimento, inclusive a falta de
+     citação ou o Uso comercial, a extingue de pleno direito, e o usuário deve cessar o uso e
+     apagar as cópias que detiver.
+
+10. LEI APLICÁVEL
+10.1. O Programa é protegido pela Lei n. 9.609/98 e pela Lei n. 9.610/98. Aplica-se a lei
+      brasileira, e fica eleito o foro da Comarca do Rio de Janeiro, RJ, Brasil.
+
+Contato para autorizações e para uso comercial: luiz.melo@ifrj.edu.br
+
+===============================================================================
+  PART 2 — ENGLISH (courtesy translation; the Portuguese text above prevails)
+===============================================================================
+
+SCIENTIFIC USE LICENCE — Platform_multiomics
+Version 1.0, December 2026
+
+SUMMARY (does not replace the terms below)
+  • Scientific use and use in teaching: free of charge, no permission needed.
+  • Citation: MANDATORY in every article or other work that uses the platform.
+  • Commercial use or commercial reproduction: not allowed.
+  • Redistribution, modification and derivative works: only with written authorization.
+
+1. DEFINITIONS
+1.1. "Program" means Platform_multiomics: the source code in this repository, the packages and
+     container images published by the Author, the documentation, the teaching material and the
+     configuration files that accompany them.
+1.2. "Author" means Luiz Dione Barbosa De-Melo.
+1.3. "Scientific use" means non-commercial use that generates, processes or analyses data
+     intended for scientific investigation, including in a dissertation, thesis, research
+     report, funding application, preprint, article, abstract, poster or conference
+     presentation.
+1.4. "Use in teaching" means non-commercial use in classes, courses, training, workshops and
+     demonstrations by educational institutions, their faculty and students.
+1.5. "Commercial use" means use or reproduction aimed, directly or indirectly, at economic
+     gain, such as sale, rental, sublicensing, paid services, consulting, analysis performed
+     for a client, offering as a service (SaaS), inclusion of the Program or parts of it in a
+     paid product, and use in business activity.
+
+2. PERMITTED USES
+2.1. The Author grants a non-exclusive, royalty-free, worldwide, non-transferable licence to
+     download, install, run and read the Program exclusively for Scientific use and Use in
+     teaching, provided the authorship notices and this licence are kept.
+2.2. These uses require neither authorization from nor prior notice to the Author.
+2.3. Running the Program to learn about or evaluate it, with a view to those uses, is allowed.
+2.4. Any other use requires the Author's written authorization.
+
+3. MANDATORY CITATION
+3.1. Every article, preprint, thesis, dissertation, abstract, poster, report or other work
+     that uses the Program, or results produced with it, must cite it as set out in the
+     CITATION.cff file in this repository, with its name, the version used, the URL and the
+     DOI, where there is one.
+3.2. The citation must appear in the reference list. If the publication's rules do not allow
+     it, it must appear in the methods section.
+3.3. Citing the Program does not replace citing the third-party tools and databases actually
+     used in the analysis.
+
+4. COMMERCIAL USE
+4.1. Commercial use and commercial reproduction are prohibited under this licence.
+4.2. Those interested should contact the Author to negotiate a specific licence.
+
+5. GENERAL LIMITS
+5.1. Without the Author's written authorization, it is prohibited to: distribute copies of the
+     Program, in whole or in part; publish it in another repository, registry or application
+     store; modify, adapt, translate or create derivative works; reverse engineer it, except as
+     the law expressly allows; or remove or alter notices of authorship, licence or provenance.
+5.2. Installing, configuring and running the Program in one's own environment, as documented,
+     is not modification.
+5.3. This licence transfers neither ownership of the Program nor any trademark rights.
+
+6. USER DATA AND RESULTS
+6.1. Input data and the results produced belong to whoever generated them.
+
+7. THIRD-PARTY COMPONENTS AND DATA
+7.1. The Program depends on, and may include, third-party components and data, each under its
+     own licence, which prevails over this one with respect to them. This includes the
+     excerpts of public data used in the demonstrations and the index of third-party skills.
+
+8. WARRANTIES AND LIABILITY
+8.1. THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, OF ACCURACY OF RESULTS AND OF
+     NON-INFRINGEMENT.
+8.2. The Program is a research support tool. Interpreting the results, and any decision taken
+     from them, are the user's responsibility.
+8.3. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR DIRECT, INDIRECT OR
+     INCIDENTAL DAMAGES, OR FOR LOST PROFITS, ARISING FROM THE USE OR THE INABILITY TO USE THE
+     PROGRAM.
+
+9. TERM
+9.1. This licence is in force for as long as the user complies with it. Breach, including
+     failure to cite or Commercial use, terminates it automatically, and the user must then
+     stop using the Program and delete any copies held.
+
+10. GOVERNING LAW
+10.1. The Program is protected by Brazilian Law no. 9.609/98 and Law no. 9.610/98. Brazilian
+      law applies, and the courts of the Judicial District of Rio de Janeiro, RJ, Brazil, have
+      jurisdiction.
+
+For authorizations and for commercial use, contact: luiz.melo@ifrj.edu.br

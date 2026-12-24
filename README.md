@@ -133,3 +133,19 @@ Run 8 e coverages Bismark do Zenodo do autor).
 > `python -m omica selos --gravar` recarimbou o `hash_scripts`: os números em
 > `results/` são os dos scripts atuais. Se um script mudar de novo, o doctor volta
 > a acusar `Selos de workflow: N vencido(s) — re-executar` — é o ciclo previsto.
+
+## Licença e citação
+
+**Uso científico e em ensino: livre e gratuito, com citação obrigatória.** Uso e reprodução
+comercial são proibidos. Redistribuir, modificar ou criar obra derivada depende de autorização
+escrita. Termos completos, em português e inglês: [`LICENSE`](LICENSE).
+
+Todo artigo ou trabalho que use a plataforma deve citá-la conforme [`CITATION.cff`](CITATION.cff)
+(botão **Cite this repository**, no topo da página):
+
+> De-Melo, L.D.B. (2026). *Platform_multiomics: unified local multi-omics platform* (versão 1.0.0).
+> Instituto Federal do Rio de Janeiro (IFRJ). https://github.com/luizdione/Platform_multiomics
+
+Cite também as ferramentas e bases de dados usadas na análise.
+
+*Free for scientific and teaching use, with mandatory citation. Commercial use is not allowed.*
