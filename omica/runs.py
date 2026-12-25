@@ -1219,7 +1219,7 @@ def propor_plano(run_id: str, escolhas: dict[str, str]) -> dict[str, Any]:
                 "runtime": spec.runtime, "fila": dispatch.fila_para_runtime(spec.runtime),
                 "mem_gb": spec.mem_gb, "cpus": spec.cpus, "tempo_estimado": spec.tempo_estimado,
                 "liga": passo.liga, "valores": valores, "saida": saida, "cmd": cmd,
-                "argv": shlex.split(cmd), "portas": portas,
+                "argv": queue.dividir_cmd(cmd), "portas": portas,
                 "proveniencia": _sha_script(m, spec), "selos": _selos_relacionados(m, spec),
             })
         plano = {

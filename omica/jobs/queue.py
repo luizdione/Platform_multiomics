@@ -16,6 +16,7 @@ import contextlib
 import importlib
 import json
 import os
+import shlex
 import re
 import threading
 import time
@@ -378,3 +379,22 @@ def listar_jobs(limite: int = 50) -> list[dict[str, Any]]:
         if status:
             jobs.append(status)
     return jobs
+
+
+def dividir_cmd(cmd: str) -> "list[str]":
+    """argv do comando, com a barra invertida preservada no host Windows.
+
+    `shlex.split` em modo POSIX come a barra invertida: no host Windows `{dados}` vira
+    `E:\\data\\...` e o worker recebia `E:data...` -- caminho que nao existe. Em modo
+    nao-POSIX a barra sobrevive, mas as aspas ficam dentro do token, entao sao retiradas
+    aqui. Dentro do container (`{dados}` = `/data`) os dois modos dao o MESMO argv, de
+    modo que o plano selado e o golden nao mudam.
+    """
+    if os.name != "nt":
+        return shlex.split(cmd)
+    tokens = []
+    for token in shlex.split(cmd, posix=False):
+        if len(token) >= 2 and token[0] == token[-1] and token[0] in ("'", '"'):
+            token = token[1:-1]
+        tokens.append(token)
+    return tokens
