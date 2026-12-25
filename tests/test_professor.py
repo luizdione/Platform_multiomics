@@ -46,3 +46,34 @@ def test_extrair_json_ignora_think_e_texto_solto():
     assert dados["acao"] == "explicar"
     with pytest.raises(ValueError):
         professor._extrair_json("<think>só pensamento</think>")
+
+
+def test_com_arquivo_informado_nao_oferece_executar(monkeypatch):
+    """O botão de executar não carrega parâmetro nenhum.
+
+    O POST de `/professor` dispara o script com os valores padrão do módulo. Se o usuário
+    informou um caminho de arquivo, executar dali rodaria com OUTRO arquivo, sem aviso. Com
+    arquivo, a página passa a mandar o usuário ao formulário do módulo; sem arquivo, o botão
+    continua, porque aí os padrões são mesmo o que ele pediu.
+    """
+    plano = {"status": "ok", "modelo": "fingido",
+             "plano": {"acao": "rodar_script", "modulo": "genomica", "alvo": "qc_fastq",
+                       "explicacao": "exemplo"},
+             "biblioteca": []}
+    monkeypatch.setattr(professor, "perguntar", lambda frase, arquivo="": plano)
+    monkeypatch.setattr(professor, "motor_disponivel", lambda: (True, "fingido"))
+
+    from fastapi.testclient import TestClient
+
+    from omica.web.app import app
+    client = TestClient(app)
+
+    com = client.post("/professor/perguntar",
+                      data={"frase": "controle de qualidade", "arquivo": r"E:\data\x.fastq.gz"})
+    assert com.status_code == 200
+    html_com = com.text
+    assert "/modulos/genomica?lang=" in html_com, "faltou o link para o formulario do modulo"
+    assert "/modulos/genomica/scripts/qc_fastq" not in html_com, "ainda oferece executar"
+
+    sem = client.post("/professor/perguntar", data={"frase": "controle de qualidade", "arquivo": ""})
+    assert "/modulos/genomica/scripts/qc_fastq" in sem.text

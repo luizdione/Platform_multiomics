@@ -131,7 +131,10 @@ def motor_disponivel() -> tuple[bool, str]:
         nomes = [m["name"] for m in r.json().get("models", [])]
         if cfg.ollama_model in nomes:
             return True, cfg.ollama_model
-        return bool(nomes), (nomes[0] if nomes else "")
+        # Modelo configurado ausente: recusa, em vez de cair no primeiro da lista. O primeiro
+        # pode ser bem maior e estourar a VRAM reservada para dinâmica molecular/Boltz, e o
+        # plano sairia de um modelo que ninguém escolheu — sem aparecer na tela.
+        return False, ""
     except Exception:
         return False, ""
 
@@ -176,7 +179,9 @@ def perguntar(frase: str, arquivo: str = "", modelo: str = "") -> dict[str, Any]
     ok, modelo_ativo = motor_disponivel()
     if not ok:
         return {"status": "motor_indisponivel",
-                "detalhe": f"Ollama não respondeu em {cfg.ollama_url} — inicie com `ollama serve`.",
+                "detalhe": (f"Ollama não respondeu em {cfg.ollama_url}, ou o modelo "
+                            f"{cfg.ollama_model} não está instalado — inicie com `ollama serve` "
+                            f"e rode `ollama pull {cfg.ollama_model}`."),
                 "biblioteca": fora_do_catalogo(frase)}
     modelo = modelo or (cfg.ollama_model if modelo_ativo == cfg.ollama_model else modelo_ativo)
     pergunta = frase.strip()

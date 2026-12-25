@@ -9,8 +9,15 @@ do IFRJ. Sucessora das plataformas `genomes_platform` e `epigenome_platform`
 
 ```bash
 copy .env.example .env
+docker network create --internal omica_api   # declarada como external no compose
+docker volume create epigenoma_r_lib         # idem; compartilhado com o n8n e a plataforma antiga
 docker compose up -d
 ```
+
+> A rede e o volume acima existem **fora** deste compose de propósito: são compartilhados, e um
+> `docker compose down` aqui não pode apagá-los. Criá-los é passo único — o `abrir_omica.bat` já
+> faz isso sozinho. O volume nasce vazio numa máquina nova, então a fila de metilação só roda
+> depois que as bibliotecas R forem compiladas nele.
 
 Interface: <http://localhost:8710> · API docs: <http://localhost:8710/api/docs>
 · ou simplesmente rode `abrir_omica.bat` (espera o Docker, sobe tudo e abre o navegador).

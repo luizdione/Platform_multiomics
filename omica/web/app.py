@@ -25,7 +25,7 @@ import re
 import time
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import markdown as md
 from fastapi import FastAPI, Form, Request
@@ -514,7 +514,7 @@ async def rodar_script_ctx(request: Request, especie: str, sub: str, mod_id: str
         job_id, backend = dispatch.lancar_script(mod_id, script_key, valores=valores)
     except (guarda_ram.RecusadoPorRAM, queue.FilaIndisponivel,
             dispatch.RuntimeIndisponivel, KeyError, ValueError) as e:
-        return RedirectResponse(f"{DEMO_URL}/modulos/{mod_id}?aviso={e}", status_code=303)
+        return RedirectResponse(f"{DEMO_URL}/modulos/{mod_id}?aviso={quote(str(e))}", status_code=303)
     return RedirectResponse(f"/jobs/{job_id}?backend={backend}", status_code=303)
 
 
@@ -530,7 +530,7 @@ def rodar_workflow_ctx(request: Request, especie: str, sub: str, mod_id: str, wf
         wf_run_id, _, backend = dispatch.lancar_workflow(mod_id, wf_id)
     except (guarda_ram.RecusadoPorRAM, queue.FilaIndisponivel,
             dispatch.RuntimeIndisponivel, KeyError, ValueError) as e:
-        return RedirectResponse(f"{DEMO_URL}/modulos/{mod_id}?aviso={e}", status_code=303)
+        return RedirectResponse(f"{DEMO_URL}/modulos/{mod_id}?aviso={quote(str(e))}", status_code=303)
     return RedirectResponse(f"/workflows/{wf_run_id}?backend={backend}", status_code=303)
 
 
@@ -546,7 +546,7 @@ async def rodar_script(request: Request, mod_id: str, script_key: str):
         job_id, backend = dispatch.lancar_script(mod_id, script_key, valores=valores)
     except (guarda_ram.RecusadoPorRAM, queue.FilaIndisponivel,
             dispatch.RuntimeIndisponivel, KeyError, ValueError) as e:
-        return RedirectResponse(f"/modulos/{mod_id}?aviso={e}", status_code=303)
+        return RedirectResponse(f"/modulos/{mod_id}?aviso={quote(str(e))}", status_code=303)
     return RedirectResponse(f"/jobs/{job_id}?backend={backend}", status_code=303)
 
 
@@ -557,7 +557,7 @@ def rodar_workflow(request: Request, mod_id: str, wf_id: str):
         wf_run_id, _, backend = dispatch.lancar_workflow(mod_id, wf_id)
     except (guarda_ram.RecusadoPorRAM, queue.FilaIndisponivel,
             dispatch.RuntimeIndisponivel, KeyError, ValueError) as e:
-        return RedirectResponse(f"/modulos/{mod_id}?aviso={e}", status_code=303)
+        return RedirectResponse(f"/modulos/{mod_id}?aviso={quote(str(e))}", status_code=303)
     return RedirectResponse(f"/workflows/{wf_run_id}?backend={backend}", status_code=303)
 
 
@@ -652,7 +652,7 @@ def lancar_demo(request: Request):
     try:
         job_id, backend = queue.enqueue("omica.jobs.demo.executar", prefixo="demo", mem_gb=0.1)
     except guarda_ram.RecusadoPorRAM as e:
-        return RedirectResponse(f"/jobs?aviso={e}", status_code=303)
+        return RedirectResponse(f"/jobs?aviso={quote(str(e))}", status_code=303)
     return RedirectResponse(f"/jobs/{job_id}?backend={backend}", status_code=303)
 
 

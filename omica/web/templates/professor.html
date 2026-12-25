@@ -33,7 +33,14 @@
   {% if resposta.status == 'ok' %}
     {% set plano = resposta.plano %}
     <p class="alerta" style="background:#e6fffa;border-color:#0f766e">🧭 {{ plano.explicacao }}</p>
-    {% if plano.acao == 'rodar_workflow' %}
+    {# O form de executar daqui NAO leva parametro: o POST so carrega o botao, entao o job
+       sai com os valores padrao do modulo. Enquanto for assim, informar um arquivo e clicar
+       em executar rodaria com OUTRO arquivo, calado. Com arquivo informado, o botao da lugar
+       ao formulario do modulo, que tem os campos (ParamSpec) e aceita o caminho. #}
+    {% if arquivo %}
+      <p class="alerta">⚠️ {{ t('professor_sem_parametros', lang) }}</p>
+      <p><a href="/modulos/{{ plano.modulo }}?lang={{ lang }}">📋 {{ t('professor_abrir_modulo', lang) }}: <code>{{ plano.alvo }}</code> ({{ plano.modulo }})</a></p>
+    {% elif plano.acao == 'rodar_workflow' %}
       <form method="post" action="{{ demo_url }}/modulos/{{ plano.modulo }}/workflows/{{ plano.alvo }}">
         <button type="submit">✅ {{ t('professor_executar', lang) }}: workflow <code>{{ plano.alvo }}</code> ({{ plano.modulo }})</button>
       </form>

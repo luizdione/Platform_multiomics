@@ -41,7 +41,7 @@ from typing import Any, Optional
 from omica import proveniencia
 from omica.config import REPO_ROOT
 from omica.contrato import diretorio
-from omica.jobs.queue import append_log, read_status, write_status
+from omica.jobs.queue import append_log, dividir_cmd, read_status, write_status
 
 PREFIXO_RESULTADO = "RESULTADO:"
 # mesmo teto do envelope (runs._MAX_SHA): acima dele a porta não é atestável de qualquer
@@ -259,7 +259,7 @@ def executar(job_id: str) -> None:
             raise RuntimeError("entrada alterada entre a aprovação e a execução: " + ", ".join(alteradas))
     append_log(job_id, f"$ {cmd}")
     processo = subprocess.Popen(
-        shlex.split(cmd),
+        dividir_cmd(cmd),
         cwd=REPO_ROOT,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,

@@ -37,3 +37,25 @@ def test_script_bioinfo_sem_redis_recusa(cfg):
 def test_script_desconhecido():
     with pytest.raises(KeyError):
         dispatch.lancar_script("genomica", "nao_existe")
+
+
+def test_dividir_cmd_preserva_barra_invertida_do_host(monkeypatch):
+    """T-0020: no host Windows o argv perdia a barra invertida de `{dados}`.
+
+    `shlex.split` POSIX transforma `E:\\data\\x` em `E:datax`, e o worker do fallback de
+    thread procurava um caminho que nao existe. Dentro do container (`/data`) o argv tem de
+    sair IGUAL ao de antes, senao o plano selado e o golden mudariam de sha.
+    """
+    import os
+
+    from omica.jobs.queue import dividir_cmd
+
+    monkeypatch.setattr(os, "name", "nt")
+    assert dividir_cmd(r"python s.py --dados E:\data\1000bg\x.vcf") == [
+        "python", "s.py", "--dados", r"E:\data\1000bg\x.vcf"]
+    assert dividir_cmd('python s.py --dir "C:\\meus dados\\a b"') == [
+        "python", "s.py", "--dir", r"C:\meus dados\a b"]
+
+    monkeypatch.setattr(os, "name", "posix")
+    assert dividir_cmd("python s.py --dados /data/1000bg/x.vcf") == [
+        "python", "s.py", "--dados", "/data/1000bg/x.vcf"]
