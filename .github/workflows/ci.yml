@@ -2,7 +2,9 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    # `manutencao/**` tambem: ate 2026-12-25 a branch de manutencao nunca
+    # passava pelo CI, e so dava para saber se o trabalho estava verde depois do merge.
+    branches: [main, "manutencao/**"]
   pull_request:
 
 jobs:

@@ -80,6 +80,13 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
     "professor_perguntar": {"pt": "🎓 Perguntar ao Professor", "en": "🎓 Ask the Professor"},
     "professor_plano": {"pt": "Plano proposto", "en": "Proposed plan"},
     "professor_executar": {"pt": "Executar", "en": "Run"},
+    # O botão de executar do Professor não carrega parâmetro nenhum: o form só tem o
+    # botão, e o job sai com os valores padrão. Quando o usuário informou um arquivo,
+    # executar dali rodaria com OUTRO arquivo, em silêncio.
+    "professor_sem_parametros": {"pt": "O arquivo que você informou não é passado para a execução: este botão rodaria com os valores padrão do módulo.",
+                                 "en": "The file you typed is not passed to the run: this button would use the module defaults instead."},
+    "professor_abrir_modulo": {"pt": "Abrir o formulário do módulo e preencher",
+                               "en": "Open the module form and fill it in"},
     "professor_confianca": {
         "pt": "O plano acima foi validado contra o catálogo; a execução usa as mesmas rotas determinísticas dos módulos.",
         "en": "The plan was validated against the catalogue; execution uses the modules' deterministic routes.",
